@@ -290,7 +290,7 @@ Give a role the Hyvä permissions that match what the agent should do. Existing 
 | forms | `Hyva_FormBuilder::form_view`, `form_save`, `form_publish`, `form_version_history` |
 | emails and newsletters | `Hyva_EmailTemplates::email_template_*` / `newsletter_template_*` (`view`, `save`, `publish`) |
 | translate CMS content | + `Hyva_CmsAiTranslations::translate` (and `*_save` to write the draft) |
-| store credit | `Hyva_StoreCredit::balance_view`; `balance_adjust` to credit or debit |
+| store credit | `Hyva_StoreCredit::balance_view`; `balance_adjust` to credit or debit; `Magento_Customer::manage` for any tool that looks a customer up by id or email |
 | linked product groups | `Hyva_LinkedProducts::group_view`; `group_save` to change them |
 | reorder category products | `Magento_Catalog::categories` (not for website-restricted roles: positions are global) |
 | monitor AI Worker | `Hyva_AiWorker::manage` (own jobs), `::jobs` (all jobs, usage, errors), `::config` (status) |

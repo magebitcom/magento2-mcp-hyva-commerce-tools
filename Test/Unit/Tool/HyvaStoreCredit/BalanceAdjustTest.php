@@ -27,6 +27,7 @@ use Magento\Framework\Module\Manager as ModuleManager;
 use Magento\User\Model\User;
 use PHPUnit\Framework\MockObject\MockObject;
 use Magebit\McpHyvaCommerceTools\Test\Unit\Model\Tool\RefusalAssertTrait;
+use Magebit\Mcp\Exception\ForbiddenException;
 use PHPUnit\Framework\TestCase;
 
 class BalanceAdjustTest extends TestCase
@@ -52,6 +53,8 @@ class BalanceAdjustTest extends TestCase
      * @var list<int> Websites the admin may see
      */
     private array $readableWebsites = [1, 2];
+
+    private bool $customerManage = true;
 
     protected function setUp(): void
     {
@@ -120,6 +123,16 @@ class BalanceAdjustTest extends TestCase
         $tool = $this->tool(BalanceCredit::class);
         $this->assertRefused(fn () => $tool->execute(['customer_id' => 1, 'amount' => 5, 'reason' => 'goodwill',
             'confirm' => true]), 'scope');
+    }
+
+    public function testCustomersAreLookedUpOnlyWithTheCustomerPermission(): void
+    {
+        $this->customerManage = false;
+        $this->gateway->expects($this->never())->method('getBalance');
+        $tool = $this->tool(BalanceCredit::class);
+
+        $this->expectException(ForbiddenException::class);
+        $tool->execute(['email' => 'c@example.com', 'amount' => 5, 'reason' => 'goodwill']);
     }
 
     public function testCustomerOutsideTheReadScopeIsNotRevealed(): void
@@ -193,7 +206,11 @@ class BalanceAdjustTest extends TestCase
         $user->method('getId')->willReturn(6);
         $context = new AuthenticatedContextProvider();
         $context->set(new AuthenticatedContext($this->createMock(TokenInterface::class), $user));
-        $caller = new CallerContext($context, $this->createMock(AclChecker::class));
+        $acl = $this->createMock(AclChecker::class);
+        $acl->method('isAllowed')->willReturnCallback(
+            fn (User $user, string $resource): bool => $resource !== 'Magento_Customer::manage' || $this->customerManage
+        );
+        $caller = new CallerContext($context, $acl);
         $modules = $this->createMock(ModuleManager::class);
         $modules->method('isEnabled')->willReturn(true);
         $scopes = $this->createMock(AdminScopeGatewayInterface::class);
