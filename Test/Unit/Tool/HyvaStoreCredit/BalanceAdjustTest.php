@@ -54,6 +54,9 @@ class BalanceAdjustTest extends TestCase
      */
     private array $readableWebsites = [1, 2];
 
+    /**
+     * @var bool Whether the caller holds Magento_Customer::manage.
+     */
     private bool $customerManage = true;
 
     protected function setUp(): void

@@ -37,7 +37,9 @@ class MenuStatusTest extends TestCase
 
         $payload = $this->statusPayload(['installed' => true, 'enabled' => true, 'available' => true], $gateway);
 
-        self::assertSame(0, $payload['menus']['total'] ?? null);
+        $menus = $payload['menus'] ?? null;
+        self::assertIsArray($menus);
+        self::assertSame(0, $menus['total'] ?? null);
     }
 
     /**
