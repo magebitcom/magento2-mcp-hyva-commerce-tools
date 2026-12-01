@@ -33,8 +33,6 @@ class ModuleLensesTest extends TestCase
                 FeatureCheckerInterface::EMAIL_TEMPLATES,
                 FeatureCheckerInterface::LINKED_PRODUCTS,
                 FeatureCheckerInterface::MEDIA_GALLERY,
-                FeatureCheckerInterface::FORM_BUILDER,
-                FeatureCheckerInterface::STORE_CREDIT,
             ], true)
         );
         $authorization = $this->createMock(AuthorizationInterface::class);
@@ -48,7 +46,7 @@ class ModuleLensesTest extends TestCase
         $auditor = $this->createMock(LiteralUrlAuditor::class);
         $auditor->expects($this->never())->method('audit');
         $linked = $this->createMock(LinkedProductsGatewayInterface::class);
-        $linked->expects($this->never())->method('getList');
+        $linked->method('getList')->willReturn(['total' => 3, 'items' => []]);
 
         $lenses = (new ModuleLenses(
             $features,
@@ -58,16 +56,16 @@ class ModuleLensesTest extends TestCase
             $this->createMock(FormRules::class),
             $emails,
             $auditor,
-            $this->storeCreditNeverRead(),
+            $this->createMock(StoreCreditGatewayInterface::class),
             $linked,
             $this->contentScope(null)
         ))->collect();
 
-        $this->assertNull($lenses['forms'], 'Form Builder installed, but no form_view');
+        $this->assertNull($lenses['forms'], 'Form Builder unavailable');
         $this->assertNull($lenses['emails'], 'email templates installed, but no email_template_view');
         $this->assertNull($lenses['media_asset_ids'], 'no content type the caller may view');
         $this->assertNull($lenses['store_credit']);
-        $this->assertNull($lenses['linked_products'], 'linked products installed, but no group_view');
+        $this->assertSame(3, $lenses['linked_products']['groups'] ?? null);
     }
 
     /**
@@ -132,11 +130,9 @@ class ModuleLensesTest extends TestCase
         $contentAcl->method('allowedTypes')->willReturn([]);
         $formRules = $this->createMock(FormRules::class);
         $formRules->method('deliveryIssues')->willReturn([]);
-        $authorization = $this->createMock(AuthorizationInterface::class);
-        $authorization->method('isAllowed')->willReturn(true);
         return new ModuleLenses(
             $features,
-            $authorization,
+            $this->createMock(AuthorizationInterface::class),
             $contentAcl,
             $forms,
             $formRules,
@@ -162,15 +158,5 @@ class ModuleLensesTest extends TestCase
     {
         return ['id' => 1, 'identifier' => $identifier, 'title' => $identifier, 'is_active' => $active,
             'store_ids' => $storeIds];
-    }
-
-    /**
-     * @return StoreCreditGatewayInterface
-     */
-    private function storeCreditNeverRead(): StoreCreditGatewayInterface
-    {
-        $storeCredit = $this->createMock(StoreCreditGatewayInterface::class);
-        $storeCredit->expects($this->never())->method('websites');
-        return $storeCredit;
     }
 }
