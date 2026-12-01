@@ -309,7 +309,8 @@ in the admin and the web API, not on the `/mcp` route. The module therefore appl
 | Entity | Read | Change |
 |---|---|---|
 | CMS pages, blocks, menus, forms | Outside the role's store views: hidden from the lists, and refused by every tool that reads one (`-32004`). | Outside the role's store views: refused (`-32004`). Changing one, or its store views, needs every store view it is assigned to. |
-| Email and newsletter templates, linked product groups, category positions | Allowed. They belong to no store view. | Refused for a restricted role. |
+| Email and newsletter templates, linked product groups | Allowed. They belong to no store view. | Refused for a restricted role. |
+| Category positions | Only for categories under the root category of one of the role's store views, as in the admin category tree; others are refused (`-32004`). | Refused for a restricted role. |
 | Store credit | Checked against the customer's website. | Checked against the customer's website. Hyvä's own store credit services do not check scope. |
 | Media Gallery files, folders, trash, sync status | Not scoped. | Not scoped. |
 
@@ -733,9 +734,9 @@ with underscores (`hyva_cms_page_get`); `tools/call` accepts both forms.
 
 | Tool | Mode | Listed with | What it does |
 |---|---|---|---|
-| `hyva_store_credit.balance.credit` | write | `Hyva_StoreCredit::balance_adjust` | Credit Store Credit |
-| `hyva_store_credit.balance.debit` | write | `Hyva_StoreCredit::balance_adjust` | Debit Store Credit |
-| `hyva_store_credit.balance.get` | read | `Hyva_StoreCredit::balance_view` | Get Store Credit Balance |
+| `hyva_store_credit.balance.credit` | write | `Hyva_StoreCredit::balance_adjust`; calls also need `Magento_Customer::manage` | Credit Store Credit |
+| `hyva_store_credit.balance.debit` | write | `Hyva_StoreCredit::balance_adjust`; calls also need `Magento_Customer::manage` | Debit Store Credit |
+| `hyva_store_credit.balance.get` | read | `Hyva_StoreCredit::balance_view`; calls also need `Magento_Customer::manage` | Get Store Credit Balance |
 | `hyva_store_credit.history.list` | read | `Hyva_StoreCredit::balance_view` | List Store Credit History |
 | `hyva_store_credit.status` | read | `Hyva_StoreCredit::balance_view` | Hyvä Store Credit Status |
 
