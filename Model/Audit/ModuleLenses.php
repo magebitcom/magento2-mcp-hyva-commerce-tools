@@ -82,7 +82,8 @@ class ModuleLenses
      */
     private function forms(): ?array
     {
-        if (!$this->featureChecker->isAvailable(FeatureCheckerInterface::FORM_BUILDER)) {
+        if (!$this->featureChecker->isAvailable(FeatureCheckerInterface::FORM_BUILDER)
+            || !$this->authorization->isAllowed('Hyva_FormBuilder::form_view')) {
             return null;
         }
         $list = $this->forms->getList(null, null, 1, self::FORM_PAGE_SIZE);
@@ -177,7 +178,8 @@ class ModuleLenses
      */
     private function storeCredit(): ?array
     {
-        if (!$this->featureChecker->isAvailable(FeatureCheckerInterface::STORE_CREDIT)) {
+        if (!$this->featureChecker->isAvailable(FeatureCheckerInterface::STORE_CREDIT)
+            || !$this->authorization->isAllowed('Hyva_StoreCredit::balance_view')) {
             return null;
         }
         $websites = $this->storeCredit->websites();
@@ -198,7 +200,8 @@ class ModuleLenses
      */
     private function linkedProducts(): ?array
     {
-        if (!$this->featureChecker->isAvailable(FeatureCheckerInterface::LINKED_PRODUCTS)) {
+        if (!$this->featureChecker->isAvailable(FeatureCheckerInterface::LINKED_PRODUCTS)
+            || !$this->authorization->isAllowed('Hyva_LinkedProducts::group_view')) {
             return null;
         }
         return [
