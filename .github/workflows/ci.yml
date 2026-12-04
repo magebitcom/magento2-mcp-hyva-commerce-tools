@@ -4,6 +4,7 @@ on:
   push:
     branches: [master]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -12,7 +13,8 @@ concurrency:
 jobs:
   phpstan:
     name: PHPStan (Store Credit ${{ matrix.store-credit }})
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
+    if: ${{ !github.event.pull_request.draft }}
     strategy:
       fail-fast: false
       matrix:
@@ -70,7 +72,8 @@ jobs:
 
   unit-tests:
     name: Unit tests (Store Credit ${{ matrix.store-credit }})
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
+    if: ${{ !github.event.pull_request.draft }}
     strategy:
       fail-fast: false
       matrix:
@@ -127,9 +130,9 @@ jobs:
 
   phpstan-result:
     name: PHPStan
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     needs: phpstan
-    if: always()
+    if: ${{ always() && !github.event.pull_request.draft }}
     steps:
       - name: Require every phpstan matrix job to pass
         env:
@@ -140,9 +143,9 @@ jobs:
 
   unit-tests-result:
     name: Unit tests
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     needs: unit-tests
-    if: always()
+    if: ${{ always() && !github.event.pull_request.draft }}
     steps:
       - name: Require every unit-tests matrix job to pass
         env:
