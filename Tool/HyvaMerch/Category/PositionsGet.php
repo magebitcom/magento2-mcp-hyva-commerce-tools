@@ -8,12 +8,15 @@ declare(strict_types=1);
 
 namespace Magebit\McpHyvaCommerceTools\Tool\HyvaMerch\Category;
 
+use Magebit\McpHyvaCommerceTools\Api\FeatureCheckerInterface;
+use Magebit\McpHyvaCommerceTools\Exception\OutOfScopeException;
+use Magebit\McpHyvaCommerceTools\Model\Merchandising\CategoryPositions;
+use Magebit\McpHyvaCommerceTools\Model\Security\CatalogScopeReader;
+use Magebit\McpHyvaCommerceTools\Model\Security\StoreScopeGuard;
+use Magebit\McpHyvaCommerceTools\Model\Tool\AbstractTool;
 use Magebit\Mcp\Api\ToolResultInterface;
 use Magebit\Mcp\Model\Tool\Schema\Builder\IntegerBuilder;
 use Magebit\Mcp\Model\Tool\Schema\Schema;
-use Magebit\McpHyvaCommerceTools\Api\FeatureCheckerInterface;
-use Magebit\McpHyvaCommerceTools\Model\Merchandising\CategoryPositions;
-use Magebit\McpHyvaCommerceTools\Model\Tool\AbstractTool;
 
 class PositionsGet extends AbstractTool
 {
@@ -24,10 +27,14 @@ class PositionsGet extends AbstractTool
     /**
      * @param FeatureCheckerInterface $featureChecker
      * @param CategoryPositions $categoryPositions
+     * @param CatalogScopeReader $catalogScopeReader
+     * @param StoreScopeGuard $storeScopeGuard
      */
     public function __construct(
         private readonly FeatureCheckerInterface $featureChecker,
-        private readonly CategoryPositions $categoryPositions
+        private readonly CategoryPositions $categoryPositions,
+        private readonly CatalogScopeReader $catalogScopeReader,
+        private readonly StoreScopeGuard $storeScopeGuard
     ) {
     }
 
@@ -72,8 +79,18 @@ class PositionsGet extends AbstractTool
                 $this->featureChecker->getUnavailableResponse(FeatureCheckerInterface::CATEGORY_MERCHANDISER)
             );
         }
+        $categoryId = $this->intArg($arguments, 'category_id') ?? 0;
+        // As the admin category tree: a caller restricted to some store views sees only their root categories.
+        $path = $this->catalogScopeReader->categoryPaths([$categoryId])[$categoryId] ?? null;
+        if ($path !== null && !$this->storeScopeGuard->allowsCategoryPath($path)) {
+            throw new OutOfScopeException(__(
+                '%1; category #%2 is outside it.',
+                StoreScopeGuard::RESTRICTED,
+                $categoryId
+            ));
+        }
         $result = $this->categoryPositions->get(
-            $this->intArg($arguments, 'category_id') ?? 0,
+            $categoryId,
             $this->intArg($arguments, 'limit', 100) ?? 100
         );
         return $this->jsonResult($result, ['category_id' => $result['category']['id']]);

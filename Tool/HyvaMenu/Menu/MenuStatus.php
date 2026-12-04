@@ -20,6 +20,9 @@ use Magento\Store\Model\StoreManagerInterface;
 
 /**
  * `hyva_menu.status`: is Hyvä Menu Builder installed, enabled and usable, and how is it wired.
+ *
+ * The underlying resource stays Hyva_Cms::cms so the status can be read when Menu Builder is not installed (its
+ * resources then do not exist); the menu details need Hyva_MenuBuilder::menu_view through the feature check.
  */
 class MenuStatus extends AbstractTool
 {
@@ -81,7 +84,9 @@ class MenuStatus extends AbstractTool
         $status = $this->featureChecker->getStatus(FeatureCheckerInterface::MENU_BUILDER);
         $payload = ['status' => $status];
 
-        if ($status['installed'] && $status['enabled']) {
+        // Store wiring and menu counts are Menu Builder data: shown only when the feature is available to the caller,
+        // which includes its view permission (Hyva_MenuBuilder::menu_view); installed and enabled are always reported.
+        if ($status['available']) {
             $components = [];
             foreach ($this->componentProvider->getComponents() as $name => $definition) {
                 $template = is_array($definition)

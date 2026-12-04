@@ -44,6 +44,11 @@ abstract class AbstractStoreCreditTool extends AbstractTool
     protected const FEATURE_MISSING_ACL_RESOURCE = ContentAcl::UNAVAILABLE_RESOURCE;
 
     /**
+     * Admin resource of the customer screens, needed to look a customer up.
+     */
+    public const CUSTOMER_RESOURCE = 'Magento_Customer::manage';
+
+    /**
      * @param FeatureCheckerInterface $featureChecker
      * @param StoreCreditGatewayInterface $storeCredit
      * @param CustomerRepositoryInterface $customerRepository
@@ -126,6 +131,14 @@ abstract class AbstractStoreCreditTool extends AbstractTool
      */
     protected function locateCustomer(array $arguments): array
     {
+        // A lookup by id or email reveals who the customer is, which the admin panel shows only on the customer
+        // screens. Outside an MCP call (null) the caller is the admin session, already checked by the panel.
+        if ($this->callerContext->isAllowed(self::CUSTOMER_RESOURCE) === false) {
+            throw new AuthorizationException(__(
+                'Looking up a customer needs the %1 permission, as the customer screens do.',
+                self::CUSTOMER_RESOURCE
+            ));
+        }
         $id = $this->intArg($arguments, 'customer_id');
         $email = $this->stringArg($arguments, 'email');
         try {
