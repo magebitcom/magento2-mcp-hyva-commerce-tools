@@ -22,6 +22,7 @@ use Magebit\McpHyvaCommerceTools\Tool\HyvaCms\Block\BlockCreate;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaCms\Page\PageCreate;
 use Magebit\McpHyvaCommerceTools\Test\Unit\Model\Security\StoreScopeStub;
 use Magebit\McpHyvaCommerceTools\Test\Unit\Model\Tool\RefusalAssertTrait;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class PageCreateConfirmTest extends TestCase
@@ -97,6 +98,7 @@ class PageCreateConfirmTest extends TestCase
      * @param class-string<PageCreate|BlockCreate> $class
      * @dataProvider createToolProvider
      */
+    #[DataProvider('createToolProvider')]
     public function testACreateWithoutIsActiveReportsItInactive(string $class): void
     {
         $writer = $this->createMock(EntityWriter::class);
@@ -204,6 +206,7 @@ class PageCreateConfirmTest extends TestCase
      * @param class-string<PageCreate|BlockCreate> $class
      * @dataProvider createToolProvider
      */
+    #[DataProvider('createToolProvider')]
     public function testTheSchemaNeedsAtLeastOneStoreView(string $class): void
     {
         // T-71: an empty list must not silently become all store views ([0]); omitting the field still means all.
@@ -222,7 +225,9 @@ class PageCreateConfirmTest extends TestCase
         $schema = $tool->getInputSchema();
         $properties = $schema['properties'] ?? null;
         $this->assertIsArray($properties);
-        $this->assertSame(1, $properties['store_ids']['minItems'] ?? null);
+        $storeIds = $properties['store_ids'] ?? null;
+        $this->assertIsArray($storeIds);
+        $this->assertSame(1, $storeIds['minItems'] ?? null);
         $required = $schema['required'] ?? [];
         $this->assertIsArray($required);
         $this->assertNotContains('store_ids', $required);

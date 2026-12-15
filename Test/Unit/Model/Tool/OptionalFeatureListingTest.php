@@ -37,6 +37,7 @@ use Magebit\McpHyvaCommerceTools\Tool\HyvaMenu\Menu\MenuStatus;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaMenu\Release\MenuPublish;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaStoreCredit\Balance\BalanceGet;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaStoreCredit\Status as StoreCreditStatus;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -98,6 +99,7 @@ class OptionalFeatureListingTest extends TestCase
      * @param string $feature
      * @param string $resource
      */
+    #[DataProvider('featureToolProvider')]
     public function testAToolOfAMissingFeatureIsHidden(string $class, string $feature, string $resource): void
     {
         $this->assertSame($resource, $this->tool($class, $feature, true)->getUnderlyingAclResource());
@@ -130,6 +132,7 @@ class OptionalFeatureListingTest extends TestCase
      * @dataProvider imageAndAuditToolProvider
      * @param class-string $class
      */
+    #[DataProvider('imageAndAuditToolProvider')]
     public function testImageAndAuditToolsHiddenWhenMediaGalleryMissing(string $class): void
     {
         $this->assertSame(

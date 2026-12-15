@@ -23,6 +23,7 @@ use Magebit\McpHyvaCommerceTools\Tool\HyvaCms\Schedule\ScheduleDetectConflicts;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaCms\Schedule\ScheduleList;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaMenu\Release\MenuScheduleCancel;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaMenu\Release\MenuScheduleCreate;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -43,6 +44,7 @@ class ScheduleMenuViewTest extends TestCase
      * @dataProvider menuViewProvider
      * @param bool $menusViewable
      */
+    #[DataProvider('menuViewProvider')]
     public function testListDropsMenuItemsTheCallerMayNotView(bool $menusViewable): void
     {
         $service = $this->createMock(ScheduleService::class);
@@ -75,6 +77,7 @@ class ScheduleMenuViewTest extends TestCase
      * @dataProvider menuViewProvider
      * @param bool $menusViewable
      */
+    #[DataProvider('menuViewProvider')]
     public function testConflictsAreAskedForViewableTypesOnly(bool $menusViewable): void
     {
         $acl = $this->createMock(ContentAcl::class);
@@ -97,6 +100,7 @@ class ScheduleMenuViewTest extends TestCase
      * @dataProvider menuViewProvider
      * @param bool $menusViewable
      */
+    #[DataProvider('menuViewProvider')]
     public function testCreateRepliesWithConflictsOfViewableTypesOnly(bool $menusViewable): void
     {
         $locator = $this->createMock(ContentLocator::class);
@@ -229,6 +233,7 @@ class ScheduleMenuViewTest extends TestCase
      * @dataProvider menuViewProvider
      * @param bool $menusViewable
      */
+    #[DataProvider('menuViewProvider')]
     public function testCancelRefusesMenuItemsTheCallerMayNotView(bool $menusViewable): void
     {
         $acl = $this->createMock(ContentAcl::class);

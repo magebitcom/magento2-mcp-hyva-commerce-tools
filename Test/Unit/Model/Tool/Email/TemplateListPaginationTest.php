@@ -16,6 +16,7 @@ use Magebit\McpHyvaCommerceTools\Model\Tool\Email\AbstractTemplateList;
 use Magebit\McpHyvaCommerceTools\Test\Unit\Model\Security\StoreScopeStub;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaEmail\Newsletter\NewsletterList;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaEmail\Template\TemplateList;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -37,6 +38,7 @@ class TemplateListPaginationTest extends TestCase
      * @dataProvider listTools
      * @param class-string<AbstractTemplateList> $class
      */
+    #[DataProvider('listTools')]
     public function testListEchoesPageAndPageSize(string $class): void
     {
         $reply = $this->reply($class, ['page' => 2, 'page_size' => 5], 2, 5);
@@ -51,6 +53,7 @@ class TemplateListPaginationTest extends TestCase
      * @dataProvider listTools
      * @param class-string<AbstractTemplateList> $class
      */
+    #[DataProvider('listTools')]
     public function testDefaultsAreEchoedWhenOmitted(string $class): void
     {
         $reply = $this->reply($class, [], 1, 50);
@@ -63,6 +66,7 @@ class TemplateListPaginationTest extends TestCase
      * @dataProvider listTools
      * @param class-string<AbstractTemplateList> $class
      */
+    #[DataProvider('listTools')]
     public function testOutOfRangeValuesAreClampedAndEchoed(string $class): void
     {
         $reply = $this->reply($class, ['page' => 0, 'page_size' => 500], 1, 200);

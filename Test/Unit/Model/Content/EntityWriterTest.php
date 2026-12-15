@@ -18,6 +18,7 @@ use Magento\Cms\Model\Page;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\App\State as AppState;
 use Magento\Framework\Exception\LocalizedException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class EntityWriterTest extends TestCase
@@ -33,6 +34,7 @@ class EntityWriterTest extends TestCase
      * @param mixed $configValue
      * @param string $expected
      */
+    #[DataProvider('defaultLayoutProvider')]
     public function testNewPageAlwaysGetsALayout(array $fields, mixed $configValue, string $expected): void
     {
         $this->writer($configValue)->create(ContentLocator::TYPE_PAGE, $fields + ['title' => 'T', 'identifier' => 't']);

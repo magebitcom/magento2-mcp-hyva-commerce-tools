@@ -16,6 +16,7 @@ use Magebit\McpHyvaCommerceTools\Model\Tool\LiveSettings;
 use Magebit\McpHyvaCommerceTools\Model\Util\Cast;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaCms\Content\Publish;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaMenu\Release\MenuPublish;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -87,6 +88,7 @@ class PublishMenuConfirmTest extends TestCase
      * @param string $type
      * @param bool $active
      */
+    #[DataProvider('noConfirmProvider')]
     public function testPublishingThatActivatesNothingNeedsNoConfirm(string $type, bool $active): void
     {
         $content = $this->content();

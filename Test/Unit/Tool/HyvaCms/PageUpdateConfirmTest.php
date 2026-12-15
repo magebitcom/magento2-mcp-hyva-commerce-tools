@@ -24,6 +24,7 @@ use Magebit\McpHyvaCommerceTools\Test\Unit\Model\Security\StoreScopeStub;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaCms\Block\BlockUpdate;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaCms\Page\PageUpdate;
 use Magebit\McpHyvaCommerceTools\Test\Unit\Model\Tool\RefusalAssertTrait;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class PageUpdateConfirmTest extends TestCase
@@ -115,7 +116,9 @@ class PageUpdateConfirmTest extends TestCase
         $this->assertTrue($payload['confirmation_required'] ?? null);
         $affected = $payload['affected'] ?? null;
         $this->assertIsArray($affected);
-        $this->assertSame('Sale | Shop', $affected[0]['from'] ?? null);
+        $first = $affected[0] ?? null;
+        $this->assertIsArray($first);
+        $this->assertSame('Sale | Shop', $first['from'] ?? null);
     }
 
     public function testARestrictedRoleMayNotMoveAPageToAllStoreViews(): void
@@ -191,6 +194,7 @@ class PageUpdateConfirmTest extends TestCase
      * @param class-string<PageUpdate|BlockUpdate> $class
      * @dataProvider updateToolProvider
      */
+    #[DataProvider('updateToolProvider')]
     public function testTheSchemaNeedsAtLeastOneStoreView(string $class): void
     {
         $tool = new $class(
@@ -204,7 +208,13 @@ class PageUpdateConfirmTest extends TestCase
 
         $properties = $tool->getInputSchema()['properties'] ?? null;
         $this->assertIsArray($properties);
-        $this->assertSame(1, $properties['settings']['properties']['store_ids']['minItems'] ?? null);
+        $settings = $properties['settings'] ?? null;
+        $this->assertIsArray($settings);
+        $settingsProperties = $settings['properties'] ?? null;
+        $this->assertIsArray($settingsProperties);
+        $storeIds = $settingsProperties['store_ids'] ?? null;
+        $this->assertIsArray($storeIds);
+        $this->assertSame(1, $storeIds['minItems'] ?? null);
     }
 
     /**
@@ -389,6 +399,7 @@ class PageUpdateConfirmTest extends TestCase
      * @param LocalizedException $settingsError
      * @param string|null $reason
      */
+    #[DataProvider('settingsErrorProvider')]
     public function testAFailingSettingsSaveReportsTheAlreadySavedDraft(
         LocalizedException $settingsError,
         ?string $reason

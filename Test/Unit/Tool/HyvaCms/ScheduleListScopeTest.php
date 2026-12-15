@@ -49,8 +49,16 @@ class ScheduleListScopeTest extends TestCase
         $this->assertIsArray($payload);
         $this->assertSame(2, $payload['items_hidden_by_permissions']);
         $this->assertSame(1, $payload['total_releases']);
-        $this->assertSame(5, $payload['releases'][0]['items'][0]['entity_id'] ?? null);
-        $this->assertCount(1, $payload['releases'][0]['items'] ?? []);
+        $releases = $payload['releases'] ?? null;
+        $this->assertIsArray($releases);
+        $release = $releases[0] ?? null;
+        $this->assertIsArray($release);
+        $items = $release['items'] ?? null;
+        $this->assertIsArray($items);
+        $this->assertCount(1, $items);
+        $item = $items[0] ?? null;
+        $this->assertIsArray($item);
+        $this->assertSame(5, $item['entity_id'] ?? null);
     }
 
     public function testTotalReleasesIsCountedBeforeTheLimit(): void
@@ -74,7 +82,9 @@ class ScheduleListScopeTest extends TestCase
 
         $this->assertIsArray($payload);
         $this->assertSame(3, $payload['total_releases']);
-        $this->assertCount(2, $payload['releases']);
+        $releases = $payload['releases'] ?? null;
+        $this->assertIsArray($releases);
+        $this->assertCount(2, $releases);
     }
 
     /**

@@ -124,10 +124,14 @@ class MenuRenderCheckScopeTest extends TestCase
         $this->assertFalse($result->isError());
         $this->assertSame([['id' => 4]], $located, 'the single match, by id');
         $this->assertIsArray($payload);
-        $this->assertSame(2, $payload['checks'][0]['store_id'] ?? null);
+        $checks = $payload['checks'] ?? null;
+        $this->assertIsArray($checks);
+        $check = $checks[0] ?? null;
+        $this->assertIsArray($check);
+        $this->assertSame(2, $check['store_id'] ?? null);
         $this->assertSame(
             'Nothing rendered: the menu is not assigned to store view 2.',
-            $payload['checks'][0]['message'] ?? null
+            $check['message'] ?? null
         );
     }
 
@@ -233,10 +237,13 @@ class MenuRenderCheckScopeTest extends TestCase
         $payload = json_decode(Cast::string($text), true);
 
         $this->assertIsArray($payload);
-        $this->assertTrue($payload['checks'][0]['passed'] ?? null);
-        $this->assertIsArray($payload['checks'][0] ?? null);
-        $this->assertArrayHasKey('message', $payload['checks'][0]);
-        $this->assertNull($payload['checks'][0]['message']);
+        $checks = $payload['checks'] ?? null;
+        $this->assertIsArray($checks);
+        $check = $checks[0] ?? null;
+        $this->assertIsArray($check);
+        $this->assertTrue($check['passed'] ?? null);
+        $this->assertArrayHasKey('message', $check);
+        $this->assertNull($check['message']);
     }
 
     /**
@@ -260,7 +267,9 @@ class MenuRenderCheckScopeTest extends TestCase
             ->getContent()[0]['text'] ?? '';
         $payload = json_decode(Cast::string($text), true);
         $this->assertIsArray($payload);
-        $check = $payload['checks'][0] ?? null;
+        $checks = $payload['checks'] ?? null;
+        $this->assertIsArray($checks);
+        $check = $checks[0] ?? null;
         $this->assertIsArray($check);
         /** @var array<string, mixed> $check */
         return $check;

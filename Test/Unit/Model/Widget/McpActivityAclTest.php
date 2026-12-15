@@ -16,6 +16,7 @@ use Magebit\McpHyvaCommerceTools\Model\Security\StoreScopeGuard;
 use Magebit\McpHyvaCommerceTools\Model\Widget\McpActivity;
 use Magento\Framework\App\ResourceConnection;
 use Magento\Framework\AuthorizationInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class McpActivityAclTest extends TestCase
@@ -39,6 +40,7 @@ class McpActivityAclTest extends TestCase
      * @param bool $expected
      * @return void
      */
+    #[DataProvider('grants')]
     public function testTheWidgetNeedsTheCoreAuditPermission(bool $widget, bool $audit, bool $expected): void
     {
         $ctx = $this->createMock(WidgetContextInterface::class);

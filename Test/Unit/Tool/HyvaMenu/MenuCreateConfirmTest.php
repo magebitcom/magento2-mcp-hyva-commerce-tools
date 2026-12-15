@@ -52,9 +52,13 @@ class MenuCreateConfirmTest extends TestCase
         $this->assertSame('menu', $affected['entity_type'] ?? null);
         $this->assertSame('main', $affected['identifier'] ?? null);
         $this->assertSame([1], $affected['store_ids'] ?? null);
-        $this->assertSame('is_active', $affected['changes'][0]['field'] ?? null);
+        $changes = $affected['changes'] ?? null;
+        $this->assertIsArray($changes);
+        $change = $changes[0] ?? null;
+        $this->assertIsArray($change);
+        $this->assertSame('is_active', $change['field'] ?? null);
         // T-134: an active menu renders nothing until it is published (and placed).
-        $effect = Cast::string($affected['changes'][0]['effect'] ?? '');
+        $effect = Cast::string($change['effect'] ?? '');
         $this->assertStringNotContainsString('Goes live on the storefront.', $effect);
         $this->assertStringContainsString('once it is published', $effect);
         $this->assertStringContainsString('hyva_menu_publish', $effect);

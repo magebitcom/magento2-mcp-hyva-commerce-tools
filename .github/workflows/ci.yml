@@ -11,13 +11,20 @@ concurrency:
 
 jobs:
   phpstan:
-    name: PHPStan (Store Credit ${{ matrix.store-credit }})
+    name: PHPStan (Magento ${{ matrix.magento.version }}, PHP ${{ matrix.magento.php }}, Store Credit ${{ matrix.store-credit }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         # Hyvä Commerce 1.4.0 ships Store Credit 1.0.1, 1.4.1 ships 2.0.0; the module supports both.
         store-credit: ['^1.0.1', '^2.0']
+        # Every Magento line the module supports, each on the newest PHP it allows.
+        # "-latest" always picks the newest patch of that line.
+        magento:
+          - { version: "2.4.6-latest", php: "8.2" }
+          - { version: "2.4.7-latest", php: "8.3" }
+          - { version: "2.4.8-latest", php: "8.4" }
+          - { version: "2.4.9-latest", php: "8.5" }
     steps:
       - name: Checkout module
         uses: actions/checkout@v4
@@ -37,17 +44,14 @@ jobs:
         id: magento
         uses: magebitcom/setup-magento-module-action@v1
         with:
-          magento-version: "2.4.7-p3"
-          php-version: "8.3"
-          composer-auth-user: ${{ secrets.MAGENTO_AUTH_USER }}
-          composer-auth-pass: ${{ secrets.MAGENTO_AUTH_PASS }}
+          magento-version: ${{ matrix.magento.version }}
+          php-version: ${{ matrix.magento.php }}
           # The composer.json "suggest" modules: Model/, Tool/ and Test/ reference their classes, so PHPStan and the
           # unit tests need them installed even though the module itself runs without them.
           extra-packages: >-
             phpstan/phpstan:^2.0
             bitexpert/phpstan-magento:^0.44
             phpstan/extension-installer:^1.4
-            phpunit/phpunit:^9.5
             hyva-themes/commerce-module-menu-builder:^1.1
             hyva-themes/commerce-module-media-optimization:^1.1
             hyva-themes/commerce-module-image-editor:^1.1
@@ -69,13 +73,20 @@ jobs:
           --no-progress --memory-limit=4G
 
   unit-tests:
-    name: Unit tests (Store Credit ${{ matrix.store-credit }})
+    name: Unit tests (Magento ${{ matrix.magento.version }}, PHP ${{ matrix.magento.php }}, Store Credit ${{ matrix.store-credit }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         # Hyvä Commerce 1.4.0 ships Store Credit 1.0.1, 1.4.1 ships 2.0.0; the module supports both.
         store-credit: ['^1.0.1', '^2.0']
+        # Every Magento line the module supports, each on the newest PHP it allows.
+        # "-latest" always picks the newest patch of that line.
+        magento:
+          - { version: "2.4.6-latest", php: "8.2" }
+          - { version: "2.4.7-latest", php: "8.3" }
+          - { version: "2.4.8-latest", php: "8.4" }
+          - { version: "2.4.9-latest", php: "8.5" }
     steps:
       - name: Checkout module
         uses: actions/checkout@v4
@@ -95,17 +106,14 @@ jobs:
         id: magento
         uses: magebitcom/setup-magento-module-action@v1
         with:
-          magento-version: "2.4.7-p3"
-          php-version: "8.3"
-          composer-auth-user: ${{ secrets.MAGENTO_AUTH_USER }}
-          composer-auth-pass: ${{ secrets.MAGENTO_AUTH_PASS }}
+          magento-version: ${{ matrix.magento.version }}
+          php-version: ${{ matrix.magento.php }}
           # The composer.json "suggest" modules: Model/, Tool/ and Test/ reference their classes, so PHPStan and the
           # unit tests need them installed even though the module itself runs without them.
           extra-packages: >-
             phpstan/phpstan:^2.0
             bitexpert/phpstan-magento:^0.44
             phpstan/extension-installer:^1.4
-            phpunit/phpunit:^9.5
             hyva-themes/commerce-module-menu-builder:^1.1
             hyva-themes/commerce-module-media-optimization:^1.1
             hyva-themes/commerce-module-image-editor:^1.1
@@ -119,10 +127,12 @@ jobs:
             hyva-themes/commerce-module-ai-worker:^1.0
             hyva-themes/commerce-module-advanced-admin-permissions:^1.0
 
+      # Magento's unit test setup looks for its report settings next to phpunit.xml.dist,
+      # so PHPUnit has to be started from that folder.
       - name: Run unit tests
-        working-directory: ${{ steps.magento.outputs.project-path }}
+        working-directory: ${{ steps.magento.outputs.project-path }}/dev/tests/unit
         run: >-
-          vendor/bin/phpunit -c dev/tests/unit/phpunit.xml.dist
+          ../../../vendor/bin/phpunit -c phpunit.xml.dist
           "${{ steps.magento.outputs.module-path }}/Test/Unit"
 
   phpstan-result:

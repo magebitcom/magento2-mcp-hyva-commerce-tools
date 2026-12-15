@@ -16,6 +16,7 @@ use Magebit\McpHyvaCommerceTools\Tool\HyvaMedia\Asset\AssetTrash;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaMedia\Image\ImageList;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaMedia\Sync\SyncStatus;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaMedia\Trash\TrashList;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -42,6 +43,7 @@ class SharedMediaNoteTest extends TestCase
      * @dataProvider toolProvider
      * @param class-string $class
      */
+    #[DataProvider('toolProvider')]
     public function testTheDescriptionSaysMediaFilesAreShared(string $class): void
     {
         $tool = (new \ReflectionClass($class))->newInstanceWithoutConstructor();

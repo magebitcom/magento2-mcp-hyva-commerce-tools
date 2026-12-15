@@ -18,6 +18,7 @@ use Magebit\McpHyvaCommerceTools\Tool\HyvaEmail\Newsletter\NewsletterPublish;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaEmail\Template\TemplateGet;
 use Magento\Framework\Exception\LocalizedException;
 use Magebit\McpHyvaCommerceTools\Test\Unit\Model\Tool\RefusalAssertTrait;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -47,6 +48,7 @@ class TemplateLabelTest extends TestCase
      * @param class-string<TemplateGet|NewsletterGet> $class
      * @param string $expected
      */
+    #[DataProvider('getToolProvider')]
     public function testAnAmbiguousCodeNamesTheTypeInThePlural(string $class, string $expected): void
     {
         $row = ['id' => 4, 'code' => 'welcome'];
@@ -90,6 +92,7 @@ class TemplateLabelTest extends TestCase
      * @param array<string, mixed> $arguments
      * @param string $expected
      */
+    #[DataProvider('unknownTemplateProvider')]
     public function testAnUnknownTemplateAnswersLikeThePageAndMenuTools(
         string $class,
         array $arguments,
