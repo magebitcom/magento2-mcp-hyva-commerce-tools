@@ -29,6 +29,7 @@ use Magebit\McpHyvaCommerceTools\Tool\HyvaCms\Schedule\ScheduleList;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaMenu\Release\MenuScheduleCancel;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaMenu\Release\MenuScheduleCreate;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaMenu\Release\MenuVersionRestore;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -113,6 +114,7 @@ class ContentAclListingTest extends TestCase
      * @dataProvider writeToolProvider
      * @param class-string $class
      */
+    #[DataProvider('writeToolProvider')]
     public function testReadOnlyRoleGetsADeniedResourceForWriteTools(string $class): void
     {
         $acl = $this->acl(self::VIEWER);

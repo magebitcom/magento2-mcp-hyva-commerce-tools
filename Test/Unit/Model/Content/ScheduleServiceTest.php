@@ -20,6 +20,7 @@ use Magento\Framework\App\ResourceConnection;
 use Magento\Framework\DB\Adapter\AdapterInterface;
 use Magento\Framework\DB\Select;
 use Magento\Framework\Exception\LocalizedException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Rakit\Validation\Validator;
 
@@ -76,6 +77,7 @@ class ScheduleServiceTest extends TestCase
      * @param array<string, mixed> $settings
      * @param string $message
      */
+    #[DataProvider('invalidSettingsProvider')]
     public function testInvalidSettingsAreRejectedBeforeAnythingIsStored(array $settings, string $message): void
     {
         $provider = $this->createMock(ContentProvider::class);

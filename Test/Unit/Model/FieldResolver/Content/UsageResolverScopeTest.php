@@ -39,9 +39,13 @@ class UsageResolverScopeTest extends TestCase
             ->resolve($this->entity('cms_block'), []);
 
         $this->assertIsArray($usage);
-        $this->assertSame([1], array_column($usage['hyva_content'], 'id'));
+        $hyvaContent = $usage['hyva_content'];
+        $this->assertIsArray($hyvaContent);
+        $this->assertSame([1], array_column($hyvaContent, 'id'));
         $this->assertSame([], $usage['magento_content']);
-        $this->assertSame([1], array_column($usage['widget_instances'], 'instance_id'));
+        $widgetInstances = $usage['widget_instances'];
+        $this->assertIsArray($widgetInstances);
+        $this->assertSame([1], array_column($widgetInstances, 'instance_id'));
         $this->assertSame(2, $usage['total']);
         $this->assertSame(3, $usage['usages_hidden_by_permissions']);
 

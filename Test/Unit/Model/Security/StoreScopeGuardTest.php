@@ -16,6 +16,7 @@ use Magebit\McpHyvaCommerceTools\Model\Security\StoreScopeGuard;
 use Magento\Framework\Exception\AuthorizationException;
 use Magento\Framework\Module\Manager as ModuleManager;
 use Magento\Store\Model\StoreManagerInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -221,6 +222,7 @@ class StoreScopeGuardTest extends TestCase
      * @param string $message
      * @param list<int>|null $denied Expected error.data denied_store_ids (null: the key is absent).
      */
+    #[DataProvider('assignmentRefusalProvider')]
     public function testARefusedMoveNamesOnlyTheRuleItBroke(
         array $current,
         array $new,

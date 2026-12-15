@@ -16,6 +16,7 @@ use Magebit\McpHyvaCommerceTools\Model\Media\ImageUsageIndex;
 use Magebit\McpHyvaCommerceTools\Model\Media\MediaFileInfo;
 use Magebit\McpHyvaCommerceTools\Model\Tool\MediaGallery\AbstractMediaGalleryTool;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaMedia\Folder\FolderCreate;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class FolderPathTest extends TestCase
@@ -43,6 +44,7 @@ class FolderPathTest extends TestCase
      * @param bool $allowed
      * @return void
      */
+    #[DataProvider('paths')]
     public function testFolderError(string $path, bool $allowed): void
     {
         $gallery = $this->createMock(MediaGalleryGatewayInterface::class);

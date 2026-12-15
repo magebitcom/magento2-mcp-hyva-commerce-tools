@@ -24,6 +24,7 @@ use Magebit\McpHyvaCommerceTools\Tool\HyvaCms\Page\PageDelete;
 use Magebit\McpHyvaCommerceTools\Model\Util\Cast;
 use Magento\Framework\Exception\LocalizedException;
 use Magebit\McpHyvaCommerceTools\Test\Unit\Model\Tool\RefusalAssertTrait;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -277,6 +278,7 @@ class PageDeleteTest extends TestCase
      * @param list<string> $granted
      * @param string $missing
      */
+    #[DataProvider('missingPermissionProvider')]
     public function testBothDeletePermissionsAreRequired(array $granted, string $missing): void
     {
         $writer = $this->createMock(EntityWriter::class);

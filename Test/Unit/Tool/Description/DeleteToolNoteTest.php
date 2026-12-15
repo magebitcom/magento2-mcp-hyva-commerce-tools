@@ -27,6 +27,7 @@ use Magebit\McpHyvaCommerceTools\Tool\HyvaForm\Form\FormUpdateDraft;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaMenu\Menu\MenuDelete;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaMenu\Menu\MenuList;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaMenu\Menu\MenuUpdate;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -65,6 +66,7 @@ class DeleteToolNoteTest extends TestCase
      * @param class-string<ToolInterface> $class
      * @param string $note
      */
+    #[DataProvider('toolProvider')]
     public function testTheDescriptionNamesTheDeleteTool(string $class, string $note): void
     {
         $tool = (new \ReflectionClass($class))->newInstanceWithoutConstructor();
@@ -98,6 +100,7 @@ class DeleteToolNoteTest extends TestCase
      * @param class-string<ToolInterface> $class
      * @param list<string> $keys
      */
+    #[DataProvider('usageKeyProvider')]
     public function testTheDeleteDescriptionNamesItsUsageKeys(string $class, array $keys): void
     {
         $description = (new \ReflectionClass($class))->newInstanceWithoutConstructor()->getDescription();

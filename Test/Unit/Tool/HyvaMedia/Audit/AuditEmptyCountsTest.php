@@ -16,6 +16,7 @@ use Magebit\McpHyvaCommerceTools\Tool\HyvaCommerce\Audit\AuditMedia;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaMedia\Audit\AuditAll;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaMedia\Audit\AuditCms;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaMedia\Audit\AuditMenu;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -41,6 +42,7 @@ class AuditEmptyCountsTest extends TestCase
      * @param string $class
      * @phpstan-param class-string<AbstractTool> $class
      */
+    #[DataProvider('tools')]
     public function testEmptyCountsEncodeAsObject(string $class): void
     {
         $auditor = $this->createMock(MediaAuditor::class);

@@ -20,6 +20,7 @@ use Magebit\McpHyvaCommerceTools\Model\Media\ImageContentEditor;
 use Magebit\McpHyvaCommerceTools\Model\Media\ImageUsageIndex;
 use Magento\Framework\Escaper;
 use Magento\Framework\Exception\LocalizedException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
@@ -60,6 +61,7 @@ class ImageContentEditorTest extends TestCase
     /**
      * @dataProvider textProvider
      */
+    #[DataProvider('textProvider')]
     public function testReplacePathInTextMatchesWholeReferencesOnly(string $input, string $expected): void
     {
         $this->assertSame($expected, $this->editor->replacePathInText($input, 'wysiwyg/a.jpg', 'wysiwyg/b.jpg'));

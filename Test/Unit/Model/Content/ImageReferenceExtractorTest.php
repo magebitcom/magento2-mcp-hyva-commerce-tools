@@ -12,6 +12,7 @@ use Hyva\CmsLiveviewEditor\Api\ImageAssetPathResolverInterface;
 use Hyva\CmsLiveviewEditor\Model\Component\Provider as ComponentProvider;
 use Magebit\McpHyvaCommerceTools\Model\Content\ComponentTree;
 use Magebit\McpHyvaCommerceTools\Model\Content\ImageReferenceExtractor;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
@@ -35,6 +36,7 @@ class ImageReferenceExtractorTest extends TestCase
      *
      * @dataProvider pathProvider
      */
+    #[DataProvider('pathProvider')]
     public function testNormalizePath(string $input, ?string $expected): void
     {
         $this->assertSame($expected, $this->extractor->normalizePath($input));

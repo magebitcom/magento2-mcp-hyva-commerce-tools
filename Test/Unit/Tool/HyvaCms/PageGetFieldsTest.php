@@ -16,6 +16,7 @@ use Magebit\McpHyvaCommerceTools\Model\Tool\Entity\AbstractEntityGet;
 use Magebit\McpHyvaCommerceTools\Model\Util\Cast;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaCms\Block\BlockGet;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaCms\Page\PageGet;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -116,6 +117,7 @@ class PageGetFieldsTest extends TestCase
      * @dataProvider toolProvider
      * @param class-string<AbstractEntityGet> $toolClass
      */
+    #[DataProvider('toolProvider')]
     public function testFlatStatusKeysAccepted(string $toolClass): void
     {
         $payload = $this->get(['has_draft', 'is_published', 'draft_differs'], $toolClass);
@@ -129,6 +131,7 @@ class PageGetFieldsTest extends TestCase
      * @dataProvider toolProvider
      * @param class-string<AbstractEntityGet> $toolClass
      */
+    #[DataProvider('toolProvider')]
     public function testIdentityAndStatusKeysMix(string $toolClass): void
     {
         $payload = $this->get(['title', 'has_draft'], $toolClass);

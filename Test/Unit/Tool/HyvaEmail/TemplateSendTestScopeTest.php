@@ -66,7 +66,9 @@ class TemplateSendTestScopeTest extends TestCase
         $this->assertFalse($reply['sent']);
         $this->assertSame('transport_error', $reply['status']);
         $this->assertSame(4, $reply['id']);
-        $this->assertStringContainsString('Unable to send mail at this time.', (string) $reply['message']);
+        $message = $reply['message'];
+        $this->assertIsString($message);
+        $this->assertStringContainsString('Unable to send mail at this time.', $message);
         $this->assertSame($reply['message'], $reply['error']);
     }
 
