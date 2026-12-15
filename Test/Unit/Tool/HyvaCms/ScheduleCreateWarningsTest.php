@@ -18,6 +18,7 @@ use Magebit\McpHyvaCommerceTools\Model\Tool\LiveSettings;
 use Magebit\McpHyvaCommerceTools\Model\Util\Cast;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaCms\Schedule\ScheduleCreate;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaMenu\Release\MenuScheduleCreate;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -46,6 +47,7 @@ class ScheduleCreateWarningsTest extends TestCase
      * @param bool $active
      * @param bool $warned
      */
+    #[DataProvider('entityProvider')]
     public function testTheReplyWarnsThatTheReleaseActivatesAnInactiveMenu(
         string $class,
         string $type,

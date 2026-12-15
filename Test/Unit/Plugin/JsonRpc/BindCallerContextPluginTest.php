@@ -266,6 +266,13 @@ class BindCallerContextPluginTest extends TestCase
     {
         $tools = $result['tools'] ?? [];
         $this->assertIsArray($tools);
-        return array_values(array_map(static fn (array $tool): string => (string) $tool['name'], $tools));
+        $names = [];
+        foreach ($tools as $tool) {
+            $this->assertIsArray($tool);
+            $name = $tool['name'] ?? null;
+            $this->assertIsString($name);
+            $names[] = $name;
+        }
+        return $names;
     }
 }

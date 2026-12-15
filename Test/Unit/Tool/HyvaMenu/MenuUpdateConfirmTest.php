@@ -23,6 +23,7 @@ use Magebit\McpHyvaCommerceTools\Test\Unit\Model\Security\StoreScopeStub;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaMenu\Menu\MenuUpdate;
 use Magento\Framework\Exception\LocalizedException;
 use Magebit\McpHyvaCommerceTools\Test\Unit\Model\Tool\RefusalAssertTrait;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class MenuUpdateConfirmTest extends TestCase
@@ -138,8 +139,16 @@ class MenuUpdateConfirmTest extends TestCase
         $this->assertIsArray($payload);
         $this->assertTrue($payload['confirmation_required'] ?? null);
         $this->assertSame('remove_menu_item_with_children', $payload['action'] ?? null);
-        $this->assertSame('c1', $payload['affected'][0]['children'][0]['uid'] ?? null);
-        $this->assertSame(1, $payload['affected'][0]['children_count'] ?? null);
+        $affected = $payload['affected'] ?? null;
+        $this->assertIsArray($affected);
+        $first = $affected[0] ?? null;
+        $this->assertIsArray($first);
+        $children = $first['children'] ?? null;
+        $this->assertIsArray($children);
+        $child = $children[0] ?? null;
+        $this->assertIsArray($child);
+        $this->assertSame('c1', $child['uid'] ?? null);
+        $this->assertSame(1, $first['children_count'] ?? null);
     }
 
     public function testConfirmSavesARemovalOfAnItemWithChildren(): void
@@ -266,6 +275,7 @@ class MenuUpdateConfirmTest extends TestCase
      * @param string|null $reason
      * @param string|null $resource
      */
+    #[DataProvider('settingsErrorProvider')]
     public function testAFailingMenuSettingsSaveReportsTheAlreadySavedDraft(
         LocalizedException $settingsError,
         ?string $reason,
@@ -341,8 +351,12 @@ class MenuUpdateConfirmTest extends TestCase
 
         $this->assertIsArray($payload);
         $this->assertTrue($payload['confirmation_required'] ?? null);
-        $this->assertSame('is_active', $payload['affected'][0]['field'] ?? null);
-        $this->assertSame(LiveSettings::MENU_ACTIVATION_EFFECT, $payload['affected'][0]['effect'] ?? null);
+        $affected = $payload['affected'] ?? null;
+        $this->assertIsArray($affected);
+        $first = $affected[0] ?? null;
+        $this->assertIsArray($first);
+        $this->assertSame('is_active', $first['field'] ?? null);
+        $this->assertSame(LiveSettings::MENU_ACTIVATION_EFFECT, $first['effect'] ?? null);
     }
 
     /**

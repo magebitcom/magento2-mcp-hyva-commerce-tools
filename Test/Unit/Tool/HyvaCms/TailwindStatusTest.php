@@ -13,6 +13,7 @@ use Magebit\McpHyvaCommerceTools\Api\Adapter\CmsTailwindGatewayInterface;
 use Magebit\McpHyvaCommerceTools\Api\FeatureCheckerInterface;
 use Magebit\McpHyvaCommerceTools\Model\Util\Cast;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaCms\Tailwind\TailwindStatus;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
@@ -111,6 +112,7 @@ class TailwindStatusTest extends TestCase
     /**
      * @dataProvider daemonManagementProvider
      */
+    #[DataProvider('daemonManagementProvider')]
     public function testDaemonHintNamesTheNextStepPerManagementMode(string $management, string $expected): void
     {
         $this->gateway->method('status')->willReturn($this->baseStatus([

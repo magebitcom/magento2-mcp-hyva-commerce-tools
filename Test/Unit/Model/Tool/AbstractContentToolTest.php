@@ -20,6 +20,7 @@ use Magebit\McpHyvaCommerceTools\Tool\HyvaMedia\Image\ImageReplace;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaMedia\Image\ImageUpdateAlt;
 use Magento\Framework\Exception\AuthorizationException;
 use Magento\Framework\Exception\SecurityViolationException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class AbstractContentToolTest extends TestCase
@@ -73,6 +74,7 @@ class AbstractContentToolTest extends TestCase
      * @param \Throwable $exception
      * @param int $status
      */
+    #[DataProvider('refusalProvider')]
     public function testHyvaRefusalsBecomeSoftErrorsWithStatus(\Throwable $exception, int $status): void
     {
         $result = $this->tool($exception)->execute(['entity_type' => 'cms_page']);

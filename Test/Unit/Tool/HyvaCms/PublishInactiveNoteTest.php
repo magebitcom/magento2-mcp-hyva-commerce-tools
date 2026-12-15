@@ -24,6 +24,7 @@ use Magebit\McpHyvaCommerceTools\Test\Unit\Model\Security\StoreScopeStub;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaCms\Content\Publish;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaMenu\Menu\MenuCreate;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaMenu\Release\MenuPublish;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -54,6 +55,7 @@ class PublishInactiveNoteTest extends TestCase
      * @param bool $activeAfter
      * @param string|null $expected
      */
+    #[DataProvider('entityProvider')]
     public function testTheReplyReportsTheActiveFlagAfterPublishing(
         string $type,
         bool $activeBefore,

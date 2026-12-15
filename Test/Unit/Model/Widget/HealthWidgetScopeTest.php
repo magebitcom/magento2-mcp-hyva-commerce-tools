@@ -525,7 +525,7 @@ class HealthWidgetScopeTest extends TestCase
     {
         $rows = $this->list($data, 'sections')[0]['rows'] ?? null;
         $this->assertIsArray($rows);
-        return array_values($rows);
+        return $this->arrayRows($rows);
     }
 
     /**
@@ -539,8 +539,26 @@ class HealthWidgetScopeTest extends TestCase
     private function list(mixed $data, string $key): array
     {
         $this->assertIsArray($data);
-        $this->assertIsArray($data[$key] ?? null);
-        return array_values($data[$key]);
+        $list = $data[$key] ?? null;
+        $this->assertIsArray($list);
+        return $this->arrayRows($list);
+    }
+
+    /**
+     * The values of a list, each checked to be an array.
+     *
+     * @param array<mixed> $values
+     * @return array
+     * @phpstan-return list<array<string, mixed>>
+     */
+    private function arrayRows(array $values): array
+    {
+        $rows = [];
+        foreach ($values as $value) {
+            $this->assertIsArray($value);
+            $rows[] = $value;
+        }
+        return $rows;
     }
 
     /**

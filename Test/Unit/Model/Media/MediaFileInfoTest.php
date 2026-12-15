@@ -18,6 +18,7 @@ use Magento\Framework\Filesystem\Directory\ReadInterface;
 use Magento\Framework\Filesystem\Driver\File;
 use Magento\Framework\Filesystem\File\ReadFactory;
 use Magento\Framework\Phrase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -63,6 +64,7 @@ class MediaFileInfoTest extends TestCase
     /**
      * @dataProvider refusedFolders
      */
+    #[DataProvider('refusedFolders')]
     public function testAFolderThePathValidatorRefusesIsMissing(string $folder): void
     {
         $this->assertFalse($this->info()->folderExists($folder));

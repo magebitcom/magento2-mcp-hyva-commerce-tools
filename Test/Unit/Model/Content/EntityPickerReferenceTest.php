@@ -11,6 +11,7 @@ namespace Magebit\McpHyvaCommerceTools\Test\Unit\Model\Content;
 use Hyva\CmsLiveviewEditor\ViewModel\EntityPickerValue;
 use Magebit\McpHyvaCommerceTools\Model\Content\EntityPickerReference;
 use Magebit\McpHyvaCommerceTools\Test\Unit\Model\Adapter\OptionalServicesStub;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -58,6 +59,7 @@ class EntityPickerReferenceTest extends TestCase
      * @return void
      * @dataProvider values
      */
+    #[DataProvider('values')]
     public function testResolvesEveryEntryTheWayHyvaRendersIt(mixed $value, string $source, array $expected): void
     {
         $reference = new EntityPickerReference($this->optionalServices(

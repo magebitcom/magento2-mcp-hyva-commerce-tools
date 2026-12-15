@@ -17,6 +17,7 @@ use Magento\Framework\App\ResourceConnection;
 use Magento\Framework\AuthorizationInterface;
 use Magento\Framework\DB\Adapter\AdapterInterface;
 use Magento\Framework\DB\Select;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use SimpleXMLElement;
@@ -123,6 +124,7 @@ class McpActivityReaderTest extends TestCase
      * @param bool $draft
      * @return void
      */
+    #[DataProvider('draftNames')]
     public function testDraftWriteClassification(string $name, bool $draft): void
     {
         $reader = $this->reader([$name => true], $this->createMock(AdapterInterface::class));
@@ -169,6 +171,7 @@ class McpActivityReaderTest extends TestCase
      * @param bool $destructive
      * @return void
      */
+    #[DataProvider('names')]
     public function testDestructiveClassification(string $name, bool $destructive): void
     {
         $reader = $this->reader([$name => true], $this->createMock(AdapterInterface::class));
@@ -259,6 +262,7 @@ class McpActivityReaderTest extends TestCase
      * @param int|null $viewer
      * @param list<string> $expected
      */
+    #[DataProvider('viewerProvider')]
     public function testARestrictedViewerOnlySeesOwnCalls(?int $viewer, array $expected): void
     {
         $connection = $this->createMock(AdapterInterface::class);

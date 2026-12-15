@@ -31,6 +31,7 @@ use Magebit\McpHyvaCommerceTools\Tool\HyvaEmail\Newsletter\NewsletterPublish;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaLinked\Group\GroupGet;
 use Magebit\McpHyvaCommerceTools\Tool\HyvaLinked\Group\GroupSave;
 use Magebit\McpHyvaCommerceTools\Model\Security\StoreScopeGuard;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class SoftErrorAuditTest extends TestCase
@@ -86,6 +87,7 @@ class SoftErrorAuditTest extends TestCase
      * @param class-string<PageCreate|BlockCreate> $class
      * @dataProvider createToolProvider
      */
+    #[DataProvider('createToolProvider')]
     public function testACreateOutsideTheScopeIsRefusedWithTheDeniedStoreViews(string $class): void
     {
         $writer = $this->createMock(EntityWriter::class);

@@ -44,7 +44,9 @@ class ComponentCatalogTest extends TestCase
         $this->assertIsArray($schema['fields']);
         foreach ($schema['fields'] as $field) {
             $this->assertIsArray($field);
-            $fields[(string) $field['name']] = $field;
+            $name = $field['name'] ?? null;
+            $this->assertIsString($name);
+            $fields[$name] = $field;
         }
 
         $link = $fields['link']['value_format'] ?? null;
@@ -54,13 +56,21 @@ class ComponentCatalogTest extends TestCase
             ['type', 'value', 'label', 'open_in_new_tab', 'prefix', 'suffix', 'placeholder', 'aria_label'],
             array_keys($link['example'])
         );
-        $this->assertStringContainsString('SKU', (string) $link['notes']);
-        $this->assertStringContainsString('STORE_URL', (string) $link['notes']);
+        $notes = $link['notes'] ?? null;
+        $this->assertIsString($notes);
+        $this->assertStringContainsString('SKU', $notes);
+        $this->assertStringContainsString('STORE_URL', $notes);
         $image = $fields['image']['value_format'] ?? null;
         $this->assertIsArray($image);
         $this->assertSame('wysiwyg/banner.jpg', is_array($image['example']) ? $image['example']['src'] : null);
-        $this->assertSame('string', $fields['title']['value_format']['format'] ?? null);
-        $this->assertStringContainsString('text-center', (string) ($fields['align']['value_format']['format'] ?? ''));
+        $title = $fields['title']['value_format'] ?? null;
+        $this->assertIsArray($title);
+        $this->assertSame('string', $title['format'] ?? null);
+        $align = $fields['align']['value_format'] ?? null;
+        $this->assertIsArray($align);
+        $alignFormat = $align['format'] ?? null;
+        $this->assertIsString($alignFormat);
+        $this->assertStringContainsString('text-center', $alignFormat);
         $this->assertArrayNotHasKey('value_format', $fields['custom'], 'Unknown custom types get no invented format.');
     }
 

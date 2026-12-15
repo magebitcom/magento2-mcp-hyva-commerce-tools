@@ -204,6 +204,11 @@ class MenuAuditScopeTest extends TestCase
     private function list(mixed $value): array
     {
         $this->assertIsArray($value);
-        return array_values($value);
+        $list = [];
+        foreach ($value as $item) {
+            $this->assertIsArray($item);
+            $list[] = $item;
+        }
+        return $list;
     }
 }
